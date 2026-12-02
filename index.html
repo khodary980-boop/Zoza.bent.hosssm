@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>اجــمــل بــدايــه ڪدة ڪدة 💖👑</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #c2185b;
+      --primary-dark: #880e4f;
+      --primary-soft: #ff5c8a;
+      --gold: #d4af37;
+      --gold-light: #fff1bd;
+      --bg-grad: linear-gradient(145deg, #fff2f7 0%, #ffe3ee 52%, #ffd4e6 100%);
+      --card-bg: rgba(255, 255, 255, 0.95);
+      --shadow: 0 14px 34px rgba(194, 24, 91, 0.14);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Cairo', sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      min-height: 100vh;
+      background: var(--bg-grad);
+      color: #3d1828;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* بتلات ورد وقلوب متساقطة */
+    .petals-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      overflow: hidden;
+    }
+
+    .petal {
+      position: absolute;
+      top: -36px;
+      opacity: 0.78;
+      animation: fallPetal linear infinite;
+      will-change: transform;
+    }
+
+    @keyframes fallPetal {
+      0% {
+        transform: translateY(-8vh) rotate(0deg) translateX(0);
+        opacity: 0.85;
+      }
+      100% {
+        transform: translateY(108vh) rotate(360deg) translateX(28px);
+        opacity: 0.18;
+      }
+    }
+
+    /* ================= شاشة الظرف الفخم والباسورد ================= */
+    #envelope-screen {
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(circle at top, #ff7a9e 0%, #e91e63 58%, #880e4f 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 100;
+      transition: opacity 0.7s ease, visibility 0.7s ease;
+    }
+
+    #envelope-screen.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .envelope-wrap {
+      width: 100%;
+      max-width: 375px;
+      perspective: 1400px;
+    }
+
+    .envelope-box {
+      position: relative;
+      width: 100%;
+      background: linear-gradient(165deg, #fffafd 0%, #ffedf4 100%);
+      border-radius: 24px;
+      border: 2.5px solid var(--gold);
+      box-shadow: 0 24px 52px rgba(52, 0, 20, 0.45), inset 0 0 22px rgba(212, 175, 55, 0.22);
+      padding: 34px 22px 28px;
+      text-align: center;
+      cursor: pointer;
+      transform-style: preserve-3d;
+      transition: transform 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    .envelope-box:not(.opened):hover {
+      transform: translateY(-5px);
+      box-shadow: 0 30px 60px rgba(52, 0, 20, 0.55), inset 0 0 26px rgba(212, 175, 55, 0.3);
+    }
+
+    .envelope-inner-lines {
+      position: absolute;
+      inset: 0;
+      border-radius: 21px;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .envelope-inner-lines::before {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 55%;
+      background: linear-gradient(0deg, rgba(248, 187, 208, 0.34), transparent);
+      clip-path: polygon(0 100%, 50% 26%, 100% 100%);
+    }
+
+    /* غطاء الظرف العلوي ثلاثي الأبعاد */
+    .envelope-flap {
+      position: absolute;
+      top: -1px;
+      left: -1px;
+      right: -1px;
+      height: 140px;
+      background: linear-gradient(180deg, #f8bbd0 0%, #f48fb1 100%);
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      border-top-left-radius: 22px;
+      border-top-right-radius: 22px;
+      transform-origin: top center;
+      transform: rotateX(0deg);
+      transition: transform 0.72s cubic-bezier(0.4, 0, 0.2, 1), z-index 0s linear 0.35s;
+      z-index: 5;
+      pointer-events: none;
+      filter: drop-shadow(0 6px 8px rgba(136, 14, 79, 0.18));
+    }
+
+    .envelope-box.opened {
+      cursor: default;
+    }
+
+    .envelope-box.opened .envelope-flap {
+      transform: rotateX(180deg);
+      z-index: 0;
+    }
+
+    /* الختم الذهبي الرومانسي */
+    .romantic-seal {
+      position: relative;
+      z-index: 6;
+      width: 72px;
+      height: 72px;
+      margin: 14px auto 14px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #fff0b8, #c99c24 72%, #85630d);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.26), inset 0 2px 6px rgba(255, 255, 255, 0.75);
+      border: 2px solid #fff7d6;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      animation: sealPulse 2s infinite ease-in-out;
+      transition: all 0.4s ease;
+    }
+
+    @keyframes sealPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.07); }
+    }
+
+    .envelope-box.opened .romantic-seal {
+      transform: scale(0.4);
+      opacity: 0;
+      height: 0;
+      margin: 0 auto;
+      overflow: hidden;
+      border: none;
+    }
+
+    .envelope-heading {
+      position: relative;
+      z-index: 6;
+      font-size: 1.42rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-bottom: 6px;
+    }
+
+    .envelope-sub {
+      position: relative;
+      z-index: 6;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: #9c4668;
+    }
+
+    .envelope-box.opened .envelope-sub {
+      display: none;
+    }
+
+    /* خانة الباسورد والزر بعد فتح الظرف */
+    .unlock-panel {
+      position: relative;
+      z-index: 7;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      gap: 13px;
+      margin-top: 18px;
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 0.45s ease, transform 0.45s ease;
+    }
+
+    .envelope-box.opened .unlock-panel {
+      display: flex;
+    }
+
+    .envelope-box.ready .unlock-panel {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .pass-field {
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 50px;
+      border: 2px solid #f48fb1;
+      background: #ffffff;
+      font-size: 1rem;
+      font-weight: 600;
+      text-align: center;
+      color: var(--primary-dark);
+      outline: none;
+      transition: border-color 0.25s, box-shadow 0.25s;
+    }
+
+    .pass-field::placeholder {
+      color: #b05c7e;
+      font-size: 0.94rem;
+    }
+
+    .pass-field:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 4px rgba(194, 24, 91, 0.15);
+    }
+
+    .unlock-btn {
+      background: linear-gradient(135deg, #e91e63, #9c0d48);
+      color: #ffffff;
+      border: none;
+      padding: 12px 32px;
+      border-radius: 50px;
+      font-size: 1.02rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(194, 24, 91, 0.35);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .unlock-btn:active {
+      transform: scale(0.96);
+    }
+
+    .pass-error {
+      color: #c62828;
+      font-size: 0.9rem;
+      font-weight: 800;
+      min-height: 22px;
+      text-align: center;
+    }
+
+    .shake-box {
+      animation: shakeIt 0.4s ease;
+    }
+
+    @keyframes shakeIt {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-8px); }
+      50% { transform: translateX(8px); }
+      75% { transform: translateX(-6px); }
+    }
+
+    /* ================= الصفحة الثانية (المحتوى الرئيسي) ================= */
+    #main-page {
+      display: none;
+      max-width: 540px;
+      margin: 0 auto;
+      padding: 28px 16px 46px;
+      position: relative;
+      z-index: 2;
+      animation: pageReveal 0.85s ease forwards;
+    }
+
+    #main-page.visible {
+      display: block;
+    }
+
+    @keyframes pageReveal {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .top-header {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .main-headline {
+      font-size: 1.78rem;
+      font-weight: 800;
+      color: var(--primary);
+      text-shadow: 0 2px 10px rgba(194, 24, 91, 0.14);
+      margin-bottom: 10px;
+    }
+
+    .counter-title {
+      font-size: 1.18rem;
+      font-weight: 700;
+      color: #7b1fa2;
+      margin-bottom: 16px;
+    }
+
+    /* العداد التصاعدي */
+    .counter-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
+    .counter-cell {
+      background: var(--card-bg);
+      border-radius: 18px;
+      padding: 14px 6px;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(255, 182, 193, 0.65);
+      text-align: center;
+    }
+
+    .counter-num {
+      font-size: 1.55rem;
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1.2;
+    }
+
+    .counter-unit {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #7c4d61;
+      margin-top: 4px;
+    }
+
+    /* ================= ركن الأغنية الرومانسي بالقرص الدوار ================= */
+    .song-player-box {
+      background: linear-gradient(135deg, #fffafd 0%, #ffeef5 55%, #fff5e6 100%);
+      border-radius: 60px;
+      padding: 12px 16px;
+      box-shadow: 0 14px 32px rgba(194, 24, 91, 0.18), inset 0 0 0 1.8px rgba(212, 175, 55, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+
+    .disc-frame {
+      position: relative;
+      width: 64px;
+      height: 64px;
+      flex-shrink: 0;
+      border-radius: 50%;
+      padding: 4px;
+      background: conic-gradient(from 0deg, #ff5c8a, #d4af37, #c2185b, #f7df8b, #ff5c8a);
+      box-shadow: 0 5px 14px rgba(194, 24, 91, 0.28);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .disc-photo {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      animation: spinDisc 7.5s linear infinite;
+      animation-play-state: paused;
+    }
+
+    .disc-frame.spinning .disc-photo {
+      animation-play-state: running;
+    }
+
+    .disc-hole {
+      position: absolute;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 2px solid var(--primary);
+      z-index: 2;
+    }
+
+    @keyframes spinDisc {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .song-details {
+      flex: 1;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .song-name {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-bottom: 4px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .wave-bars {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 3px;
+      height: 14px;
+    }
+
+    .wave-bars span {
+      width: 3px;
+      height: 4px;
+      background: var(--primary-soft);
+      border-radius: 3px;
+    }
+
+    .wave-bars.playing span:nth-child(1) { animation: barWave 0.6s infinite alternate; }
+    .wave-bars.playing span:nth-child(2) { animation: barWave 0.4s infinite alternate 0.15s; }
+    .wave-bars.playing span:nth-child(3) { animation: barWave 0.7s infinite alternate 0.05s; }
+    .wave-
