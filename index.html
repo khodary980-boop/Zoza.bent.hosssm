@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>اجــمــل بــدايــه ڪدة ڪدة 💖👑</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Cairo', sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(145deg, #fff0f6 0%, #ffe0ec 55%, #ffcce0 100%);
+      color: #3d1828;
+      overflow-x: hidden;
+    }
+
+    /* شاشة الظرف والباسورد */
+    #lockScreen {
+      min-height: 100vh;
+      background: linear-gradient(150deg, #ff7096 0%, #e91e63 55%, #880e4f 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .envelope-card {
+      width: 100%;
+      max-width: 370px;
+      background: #fff9fc;
+      border: 2.5px solid #d4af37;
+      border-radius: 24px;
+      padding: 28px 20px;
+      text-align: center;
+      box-shadow: 0 22px 48px rgba(60, 0, 22, 0.35);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .envelope-top {
+      background: linear-gradient(180deg, #f8bbd0, #f48fb1);
+      color: #6a0d3b;
+      padding: 18px 14px;
+      border-radius: 18px;
+      margin-bottom: 18px;
+      cursor: pointer;
+      border: 1.5px solid rgba(212, 175, 55, 0.7);
+      transition: transform 0.25s ease;
+    }
+
+    .envelope-top:hover {
+      transform: scale(1.02);
+    }
+
+    .seal-badge {
+      width: 58px;
+      height: 58px;
+      margin: 0 auto 10px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #fff0b3, #c99c24 75%, #85630d);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 26px;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.2);
+    }
+
+    .envelope-title {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: #6a0d3b;
+    }
+
+    .envelope-tip {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: #880e4f;
+      margin-top: 4px;
+    }
+
+    /* خانة الباسورد مخفية لحد الضغط على الظرف */
+    #passwordSection {
+      display: none;
+      margin-top: 10px;
+    }
+
+    #passwordSection.show {
+      display: block;
+    }
+
+    .pass-input {
+      width: 100%;
+      padding: 12px 15px;
+      border-radius: 50px;
+      border: 2px solid #f48fb1;
+      background: #ffffff;
+      font-size: 1rem;
+      font-weight: 700;
+      text-align: center;
+      color: #880e4f;
+      outline: none;
+      margin-bottom: 12px;
+    }
+
+    .pass-input:focus {
+      border-color: #c2185b;
+    }
+
+    .enter-btn {
+      width: 100%;
+      padding: 12px 20px;
+      border: none;
+      border-radius: 50px;
+      background: linear-gradient(135deg, #e91e63, #9c0d48);
+      color: #ffffff;
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 8px 18px rgba(194, 24, 91, 0.3);
+    }
+
+    .error-text {
+      color: #c62828;
+      font-size: 0.9rem;
+      font-weight: 800;
+      margin-top: 10px;
+      min-height: 22px;
+    }
+
+    /* الصفحة الثانية */
+    #mainPage {
+      display: none;
+      max-width: 540px;
+      margin: 0 auto;
+      padding: 26px 16px 46px;
+    }
+
+    #mainPage.show {
+      display: block;
+    }
+
+    .page-header {
+      text-align: center;
+      margin-bottom: 22px;
+    }
+
+    .page-title {
+      font-size: 1.75rem;
+      font-weight: 800;
+      color: #c2185b;
+      margin-bottom: 8px;
+    }
+
+    .counter-label {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #7b1fa2;
+      margin-bottom: 14px;
+    }
+
+    .counter-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+
+    .counter-box {
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: 16px;
+      padding: 12px 6px;
+      text-align: center;
+      box-shadow: 0 10px 24px rgba(194, 24, 91, 0.12);
+      border: 1px solid rgba(255, 182, 193, 0.7);
+    }
+
+    .counter-num {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: #c2185b;
+    }
+
+    .counter-unit {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #7c4d61;
+    }
+
+    /* ركن الأغنية بالقرص الدوار */
+    .music-box {
+      background: linear-gradient(135deg, #fffafd, #ffeef5);
+      border-radius: 50px;
+      padding: 10px 14px;
+      margin: 22px 0 26px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 10px 26px rgba(194, 24, 91, 0.15);
+      border: 1.5px solid rgba(212, 175, 55, 0.55);
+    }
+
+    .vinyl-disc {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      padding: 3px;
+      background: conic-gradient(#ff5c8a, #d4af37, #c2185b, #ff5c8a);
+      flex-shrink: 0;
+    }
+
+    .vinyl-disc img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      animation: spin 7s linear infinite;
+      animation-play-state: paused;
+    }
+
+    .vinyl-disc.spin img {
+      animation-play-state: running;
+    }
+
+    @keyframes spin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .music-title {
+      flex: 1;
+      text-align: center;
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: #880e4f;
+    }
+
+    .music-btn {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      border: none;
+      background: linear-gradient(135deg, #ec407a, #880e4f);
+      color: #ffffff;
+      font-size: 1.05rem;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    /* الصور والكلام */
+    .story-list {
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    .story-card {
+      background: rgba(255, 255, 255, 0.96);
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: 0 12px 28px rgba(194, 24, 91, 0.13);
+      border: 1px solid rgba(255, 192, 203, 0.65);
+    }
+
+    .story-card img {
+      width: 100%;
+      display: block;
+    }
+
+    .story-text {
+      padding: 16px 18px;
+      text-align: center;
+      font-size: 1.05rem;
+      font-weight: 700;
+      line-height: 1.8;
+      color: #4a1c30;
+      border-top: 2px solid #fce4ec;
+    }
+
+    /* واتساب والتوقيع */
+    .footer-area {
+      margin-top: 32px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .wa-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: linear-gradient(135deg, #25D366, #128C7E);
+      color: #ffffff;
+      text-decoration: none;
+      padding: 13px 28px;
+      border-radius: 50px;
+      font-size: 1.02rem;
+      font-weight: 800;
+      box-shadow: 0 8px 20px rgba(37, 211, 102, 0.3);
+    }
+
+    .credit-text {
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid rgba(212, 175, 55, 0.5);
+      border-radius: 22px;
+      padding: 10px 22px;
+      font-size: 1rem;
+      font-weight: 800;
+      line-height: 1.7;
+      color: #880e4f;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- شاشة الظرف -->
+  <section id="lockScreen">
+    <div class="envelope-card">
+      <div class="envelope-top" id="openEnvelopeBtn">
+        <div class="seal-badge">💖</div>
+        <div class="envelope-title">دوسي هنا يا زوزة</div>
+        <div class="envelope-tip">اضغطي هنا لفتح الظرف ✨</div>
+      </div>
+
+      <div id="passwordSection">
+        <input
+          type="password"
+          id="passField"
+          class="pass-input"
+          placeholder="اكتبي الباسورد يا 𝒁𝒐𝒛𝒂"
+          autocomplete="off"
+        />
+        <button type="button" id="submitPassBtn" class="enter-btn">دوسي هنا يا زوزو</button>
+        <div id="errorMsg" class="error-text"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- الصفحة الثانية -->
+  <main id="mainPage">
+    <header class="page-header">
+      <h1 class="page-title">✨ اجــمــل بــدايــه ڪدة ڪدة 💖👑</h1>
+      <div class="counter-label">بدايه عودتنا 🤍✨</div>
+
+      <div class="counter-grid">
+        <div class="counter-box">
+          <div class="counter-num" id="secVal">00</div>
+          <div class="counter-unit">ثانية</div>
+        </div>
+        <div class="counter-box">
+          <div class="counter-num" id="minVal">00</div>
+          <div class="counter-unit">دقيقة</div>
+        </div>
+        <div class="counter-box">
+          <div class="counter-num" id="hrVal">00</div>
+          <div class="counter-unit">ساعة</div>
+        </div>
+        <div class="counter-box">
+          <div class="counter-num" id="dayVal">00</div>
+          <div class="counter-unit">يوم</div>
+        </div>
+      </div>
+    </header>
+
+    <section class="music-box">
+      <div class="vinyl-disc" id="vinylDisc">
+        <img src="IMG-20261201-WA0091.jpg" alt="صورة القرص" />
+      </div>
+      <div class="music-title">وانت معايا.. أجمل بداية لـ 𝒁𝒐𝒛𝒂 💖</div>
+      <button type="button" id="musicBtn" class="music-btn">▶</button>
+      <audio id="audioPlayer" src="wentamaaya.mp3" loop preload="auto"></audio>
+    </section>
+
+    <section class="story-list">
+      <article class="story-card">
+        <img src="IMG-20261201-WA0091.jpg" alt="صورة 1" />
+        <p class="story-text">أنتِ أجمل ما حدث لي، وعيناكِ وطن لا أريد مغادرته.</p>
+      </article>
+
+      <article class="story-card">
+        <img src="IMG-20261125-WA0008.jpg" alt="صورة 2" />
+        <p class="story-text">أحببتكِ حتى شعرتُ أنكِ عالم يسكن بداخلي، وأن الوقت الذي أقضيه معكِ هو الأحب إلى قلبي</p>
+      </article>
+
+      <article class="story-card">
+        <img src="IMG-20261125-WA0009.jpg" alt="صورة 3" />
+        <p class="story-text">• أحب الليل في عينيكِ، ومعكِ يكتمل هدوء اليوم وجماله.</p>
+      </article>
+
+      <article class="story-card">
+        <img src="IMG-20261125-WA0007.jpg" alt="صورة 4" />
+        <p class="story-text">وجودكِ في حياتي يجعلها أجمل وأسعد، فأنتِ النعمة التي أتمناها دوماً</p>
+      </article>
+    </section>
+
+    <footer class="footer-area">
+      <a
+        href="https://api.whatsapp.com/send?phone=+201155852870&text=%D8%B9%D8%A7%D9%88%D8%B2%D8%A9%20%D8%B2%D9%8A%20%D8%B2%D9%88%D8%B2%D8%A9"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="wa-btn"
+      >
+        <span>تواصل واتساب 💬💚</span>
+      </a>
+
+      <div class="credit-text">
+        تصميم<br />
+        𝑯𝒐𝒔𝒔𝒂𝒎 لــ 𝒁𝒐𝒛𝒂
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    const openEnvelopeBtn = document.getElementById('openEnvelopeBtn');
+    const passwordSection = document.getElementById('passwordSection');
+    const passField = document.getElementById('passField');
+    const submitPassBtn = document.getElementById('submitPassBtn');
+    const errorMsg = document.getElementById('errorMsg');
+    const lockScreen = document.getElementById('lockScreen');
+    const mainPage = document.getElementById('mainPage');
+
+    const audioPlayer = document.getElementById('audioPlayer');
+    const musicBtn = document.getElementById('musicBtn');
+    const vinylDisc = document.getElementById('vinylDisc');
+
+    openEnvelopeBtn.addEventListener('click', function () {
+      passwordSection.classList.add('show');
+      passField.focus();
+    });
+
+    function playSong() {
+      audioPlayer.play().then(function () {
+        musicBtn.textContent = '❚❚';
+        vinylDisc.classList.add('spin');
+      }).catch(function () {
+        musicBtn.textContent = '▶';
+        vinylDisc.classList.remove('spin');
+      });
+    }
+
+    function checkPass() {
+      const entered = passField.value.trim();
+      if (entered === 'Zoza07') {
+        errorMsg.textContent = '';
+        lockScreen.style.display = 'none';
+        mainPage.classList.add('show');
+        window.scrollTo(0, 0);
+        playSong();
+      } else {
+        errorMsg.textContent = 'الباسورد غلط يا قلب حسام';
+        passField.focus();
+      }
+    }
+
+    submitPassBtn.addEventListener('click', checkPass);
+    passField.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') {
+        checkPass();
+      }
+    });
+
+    musicBtn.addEventListener('click', function () {
+      if (audioPlayer.paused) {
+        playSong();
+      } else {
+        audioPlayer.pause();
+        musicBtn.textContent = '▶';
+        vinylDisc.classList.remove('spin');
+      }
+    });
+
+    // عداد تصاعدي من 1/12/2026
+    const startPoint = new Date(2026, 11, 1, 0, 0, 0).getTime();
+
+    function updateCounter() {
+      const diff = Math.max(0, Date.now() - startPoint);
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+      const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+      document.getElementById('dayVal').textContent = String(days).padStart(2, '0');
+      document.getElementById('hrVal').textContent = String(hours).padStart(2, '0');
+      document.getElementById('minVal').textContent = String(minutes).padStart(2, '0');
+      document.getElementById('secVal').textContent = String(seconds).padStart(2, '0');
+    }
+
+    updateCounter();
+    setInterval(updateCounter, 1000);
+  </script>
+</body>
+</html>
