@@ -22,7 +22,7 @@
       overflow-x: hidden;
     }
 
-    /* ================= شاشة الظرف الفخم الرومانسي ================= */
+    /* ================= شاشة الظرف الحقيقي والورقة الداخلية ================= */
     #lockScreen {
       min-height: 100vh;
       background: radial-gradient(circle at top, #ff7aa2 0%, #e91e63 58%, #7b0b3c 100%);
@@ -32,117 +32,157 @@
       padding: 20px;
     }
 
-    .romantic-stage {
+    .env-scene {
       width: 100%;
       max-width: 375px;
-      perspective: 1200px;
+      perspective: 1300px;
     }
 
-    .romantic-envelope {
+    /* جسم الظرف الحقيقي */
+    .real-envelope {
       position: relative;
       width: 100%;
-      background: linear-gradient(165deg, #fffafd 0%, #ffebf2 100%);
-      border: 2px solid #e5be53;
-      border-radius: 26px;
-      padding: 22px 20px 26px;
-      box-shadow: 0 25px 55px rgba(55, 0, 20, 0.42), inset 0 0 22px rgba(229, 190, 83, 0.22);
-      overflow: hidden;
+      min-height: 270px;
+      background: linear-gradient(165deg, #ffd6e6 0%, #f8a5c2 100%);
+      border: 2.5px solid #e5be53;
+      border-radius: 22px;
+      box-shadow: 0 25px 55px rgba(55, 0, 20, 0.45);
+      padding-top: 24px;
+      padding-bottom: 18px;
+      overflow: visible;
     }
 
-    /* شكل لسان الظرف الرومانسي العلوي */
-    .env-lid {
-      position: relative;
-      background: linear-gradient(180deg, #ff9ebb 0%, #f46b9a 100%);
-      border-radius: 22px 22px 60px 60px;
-      padding: 24px 16px 26px;
-      text-align: center;
-      cursor: pointer;
-      border-bottom: 2px solid rgba(229, 190, 83, 0.75);
-      box-shadow: 0 10px 22px rgba(136, 14, 79, 0.18);
+    /* الغطاء المثلث العلوي للظرف */
+    .top-flap {
+      position: absolute;
+      top: -1px;
+      left: -1px;
+      right: -1px;
+      height: 145px;
+      background: linear-gradient(180deg, #ff9ebb 0%, #f06292 100%);
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
       transform-origin: top center;
-      transition: transform 0.65s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.45s ease;
+      transition: transform 0.7s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.4s ease;
+      z-index: 5;
+      cursor: pointer;
+      filter: drop-shadow(0 5px 8px rgba(136, 14, 79, 0.22));
     }
 
-    .env-lid:hover {
-      transform: translateY(-3px);
-    }
-
-    .env-lid.opened {
-      transform: rotateX(165deg);
+    .real-envelope.open .top-flap {
+      transform: rotateX(175deg);
       opacity: 0;
       pointer-events: none;
-      height: 0;
-      padding: 0;
-      margin: 0;
-      overflow: hidden;
     }
 
-    .gold-heart-seal {
-      width: 66px;
-      height: 66px;
+    /* الختم والكتابة على الظرف قبل الفتح */
+    .seal-trigger {
+      position: relative;
+      z-index: 6;
+      text-align: center;
+      padding: 28px 18px 20px;
+      cursor: pointer;
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+
+    .real-envelope.open .seal-trigger {
+      display: none;
+    }
+
+    .gold-seal {
+      width: 68px;
+      height: 68px;
       margin: 0 auto 12px;
       border-radius: 50%;
-      background: radial-gradient(circle at 30% 30%, #fff6cc, #d4af37 70%, #8a6610);
+      background: radial-gradient(circle at 30% 30%, #fff6cc, #d4af37 72%, #8a6610);
       border: 2px solid #fff9e0;
       display: flex;
       align-items: center;
       justify-content: center;
       font-size: 28px;
-      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.24);
-      animation: softBeat 2.2s infinite ease-in-out;
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.25);
+      animation: sealBeat 2.1s infinite ease-in-out;
     }
 
-    @keyframes softBeat {
+    @keyframes sealBeat {
       0%, 100% { transform: scale(1); }
       50% { transform: scale(1.08); }
     }
 
-    .env-main-text {
+    .seal-title {
       font-size: 1.38rem;
       font-weight: 800;
       color: #5c0932;
-      text-shadow: 0 1px 2px rgba(255, 255, 255, 0.65);
     }
 
-    .env-sub-text {
+    .seal-sub {
       font-size: 0.88rem;
       font-weight: 700;
       color: #7d1145;
-      margin-top: 5px;
+      margin-top: 4px;
     }
 
-    /* البطاقة الرومانسية اللي تطلع بعد فتح الظرف */
-    #passwordSection {
+    /* الورقة اللي بتخرج من الظرف بعد فتحه */
+    .inner-paper {
       display: none;
+      position: relative;
+      z-index: 4;
+      width: 90%;
+      margin: 0 auto;
+      background: #fffdf9;
+      border: 1.5px solid #e5be53;
+      border-radius: 18px;
+      padding: 22px 18px;
       text-align: center;
-      padding-top: 8px;
-      animation: cardSlideUp 0.5s ease forwards;
+      box-shadow: 0 12px 28px rgba(70, 0, 28, 0.22);
+      transform: translateY(28px);
+      opacity: 0;
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.5s ease;
     }
 
-    #passwordSection.show {
+    .real-envelope.open .inner-paper {
       display: block;
     }
 
-    @keyframes cardSlideUp {
-      from { opacity: 0; transform: translateY(14px); }
-      to { opacity: 1; transform: translateY(0); }
+    .real-envelope.paper-out .inner-paper {
+      transform: translateY(0);
+      opacity: 1;
     }
 
-    .secret-note-badge {
-      display: inline-block;
-      background: #ffe3ee;
-      color: #9c0d48;
-      border: 1px solid #f8bbd0;
-      border-radius: 30px;
-      padding: 5px 14px;
+    /* الجيب الأمامي للظرف عشان يبان إن الورقة طالعة من جواه */
+    .front-pocket {
+      display: none;
+      position: relative;
+      z-index: 6;
+      margin: -14px 8px 0;
+      padding: 12px 14px;
+      border-radius: 0 0 18px 18px;
+      background: linear-gradient(180deg, #f48fb1 0%, #ec407a 100%);
+      border-top: 2px solid rgba(229, 190, 83, 0.8);
+      text-align: center;
+      color: #ffffff;
       font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    .real-envelope.open .front-pocket {
+      display: block;
+    }
+
+    .ahly-badge {
+      display: inline-block;
+      background: #fff0f5;
+      color: #9c0d48;
+      border: 1.5px solid #f48fb1;
+      border-radius: 30px;
+      padding: 5px 16px;
+      font-size: 0.92rem;
       font-weight: 800;
       margin-bottom: 14px;
     }
 
     .pass-input {
       width: 100%;
-      padding: 13px 16px;
+      padding: 12px 15px;
       border-radius: 50px;
       border: 2px solid #f48fb1;
       background: #ffffff;
@@ -170,7 +210,7 @@
       font-size: 1rem;
       font-weight: 800;
       cursor: pointer;
-      box-shadow: 0 8px 20px rgba(194, 24, 91, 0.32);
+      box-shadow: 0 8px 18px rgba(194, 24, 91, 0.32);
     }
 
     .error-text {
@@ -330,7 +370,7 @@
       border-top: 2px solid #fce4ec;
     }
 
-    /* واتساب والتوقيع بدون اسم Hossam */
+    /* واتساب والتوقيع لــ 𝒁𝒐𝒛𝒂 فقط */
     .footer-area {
       margin-top: 32px;
       text-align: center;
@@ -368,18 +408,21 @@
 </head>
 <body>
 
-  <!-- شاشة الظرف الرومانسي -->
+  <!-- شاشة الظرف الحقيقي -->
   <section id="lockScreen">
-    <div class="romantic-stage">
-      <div class="romantic-envelope">
-        <div class="env-lid" id="openEnvelopeBtn">
-          <div class="gold-heart-seal">💌</div>
-          <div class="env-main-text">دوسي هنا يا زوزة</div>
-          <div class="env-sub-text">رسالة خاصة لـ 𝒁𝒐𝒛𝒂 ✨💖</div>
+    <div class="env-scene">
+      <div class="real-envelope" id="realEnvelope">
+        <div class="top-flap" id="topFlap"></div>
+
+        <div class="seal-trigger" id="sealTrigger">
+          <div class="gold-seal">💌</div>
+          <div class="seal-title">دوسي هنا يا زوزة</div>
+          <div class="seal-sub">اضغطي لفتح الظرف ✨💖</div>
         </div>
 
-        <div id="passwordSection">
-          <div class="secret-note-badge">✨ تم فتح الظرف الرومانسي ✨</div>
+        <!-- الورقة الداخلية التي تخرج من الظرف -->
+        <div class="inner-paper" id="innerPaper">
+          <div class="ahly-badge">زوزة الاهلاويه 👑❤️</div>
           <input
             type="password"
             id="passField"
@@ -389,6 +432,10 @@
           />
           <button type="button" id="submitPassBtn" class="enter-btn">دوسي هنا يا زوزو</button>
           <div id="errorMsg" class="error-text"></div>
+        </div>
+
+        <div class="front-pocket" id="frontPocket">
+          ✨ ورقة سرية لـ 𝒁𝒐𝒛𝒂 ✨
         </div>
       </div>
     </div>
@@ -468,8 +515,9 @@
   </main>
 
   <script>
-    const openEnvelopeBtn = document.getElementById('openEnvelopeBtn');
-    const passwordSection = document.getElementById('passwordSection');
+    const realEnvelope = document.getElementById('realEnvelope');
+    const topFlap = document.getElementById('topFlap');
+    const sealTrigger = document.getElementById('sealTrigger');
     const passField = document.getElementById('passField');
     const submitPassBtn = document.getElementById('submitPassBtn');
     const errorMsg = document.getElementById('errorMsg');
@@ -480,13 +528,17 @@
     const musicBtn = document.getElementById('musicBtn');
     const vinylDisc = document.getElementById('vinylDisc');
 
-    openEnvelopeBtn.addEventListener('click', function () {
-      openEnvelopeBtn.classList.add('opened');
+    function openRealEnvelope() {
+      if (realEnvelope.classList.contains('open')) return;
+      realEnvelope.classList.add('open');
       setTimeout(function () {
-        passwordSection.classList.add('show');
+        realEnvelope.classList.add('paper-out');
         passField.focus();
-      }, 280);
-    });
+      }, 240);
+    }
+
+    topFlap.addEventListener('click', openRealEnvelope);
+    sealTrigger.addEventListener('click', openRealEnvelope);
 
     function playSong() {
       audioPlayer.play().then(function () {
